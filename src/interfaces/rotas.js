@@ -1,0 +1,26 @@
+const { Router } = require('express');
+const controllers = require('./controllers');
+const proteger = (acao) => (req, res, next) => acao(req, res).catch(next);
+module.exports = function rotas(loja) {
+  const router = Router();
+  const especies = controllers(loja, 'especies');
+  router.get('/especies', proteger(especies.listar));
+  router.post('/especies', proteger(especies.criar));
+  router.get('/especies/:id', proteger(especies.buscar));
+  router.put('/especies/:id', proteger(especies.atualizar));
+  router.delete('/especies/:id', proteger(especies.excluir));
+  const racoes = controllers(loja, 'racoes');
+  router.get('/racoes', proteger(racoes.listar));
+  router.post('/racoes', proteger(racoes.criar));
+  router.get('/racoes/:id', proteger(racoes.buscar));
+  router.put('/racoes/:id', proteger(racoes.atualizar));
+  router.delete('/racoes/:id', proteger(racoes.excluir));
+  const vendas = controllers(loja, 'vendas');
+  router.get('/vendas', proteger(vendas.listar));
+  router.post('/vendas', proteger(vendas.criar));
+  router.get('/vendas/:id', proteger(vendas.buscar));
+  const caixa = require('./caixa')(loja);
+  router.post('/pedidos', proteger(caixa.fechar));
+  router.post('/racoes/:id/reposicoes', proteger(caixa.repor));
+  return router;
+};
