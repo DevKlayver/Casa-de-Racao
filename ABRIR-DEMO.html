@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b392e"><title>Celeiro · Casa de Ração</title><style>*{box-sizing:border-box} :root{--ink:#202e27;--green:#214637;--deep:#193a2d;--accent:#d1e6a3;--muted:#5e6b61;--line:#dce1d7;--paper:#f5f6ef;--white:#fffefa;--rust:#a84c23;font-family:"DM Sans","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);font-size:15px}
+body{margin:0}button,input,select,a{font:inherit}button,a,select{touch-action:manipulation}button,a{cursor:pointer}button{background:var(--white);color:var(--green);border:1px solid var(--line);border-radius:9px;padding:10px 15px;font-weight:650}button:hover,a:hover{filter:brightness(.94)}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c77e34;outline-offset:2px}a{color:inherit}button.primary{color:white;background:var(--green);border-color:var(--green)}.shell{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:100vh}aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:var(--deep);color:#d6e6d5;padding:36px 18px}.brand{display:flex;align-items:center;gap:11px;color:#fff8e3;text-decoration:none;font:600 32px/1 Georgia,serif;margin:0 5px 52px}.mark{background:var(--accent);color:var(--deep);border-radius:14px 4px 14px 4px;width:44px;height:44px;display:grid;place-items:center;font-size:34px}.brand small{display:block;letter-spacing:.2em;font:650 9px/1.6 "Segoe UI",sans-serif;letter-spacing:.2em;margin-top:4px}nav{display:grid;gap:5px}nav a{display:flex;align-items:center;gap:13px;text-decoration:none;padding:12px 13px;font-weight:550;border-radius:8px}nav a[aria-current=page]{background:#365743;color:#eff8da}.sym{width:19px;height:19px;vertical-align:middle;flex:none}.docs{font-size:12px;margin:auto 9px 0;padding-top:18px;border-top:1px solid #506454;text-decoration:none}
+main{width:100%;max-width:1560px;margin:auto;padding:36px clamp(18px,3.7vw,65px) 48px;align-self:start;margin-top:0}header,.section-head,.modal-head,footer,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin-bottom:26px}.eyebrow,.label,th{font:700 10px/1.5 "Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase}.eyebrow,.label{color:var(--muted)}h1,h2,h3,p{margin:0}h1{font:500 clamp(32px,4vw,52px)/1.15 Georgia,serif;letter-spacing:-.045em;margin-top:5px}h2{font:500 25px/1.2 Georgia,serif;letter-spacing:-.035em}h3{font-size:16px}.hero{display:grid;grid-template-columns:1fr 1fr;gap:25px;background:#244837;color:#fcfae8;border-radius:18px;padding:30px 34px;position:relative;overflow:hidden}.hero .label{color:#cee0c3}.money{font:500 clamp(38px,5vw,70px)/1.1 Georgia,serif;letter-spacing:-.05em;margin:10px 0}.hero small{color:#d3e1ce}.bars{display:flex;gap:6%;height:116px;align-items:flex-end;border-bottom:1px solid #8b9f89;padding:0 4% 0}.column{height:100%;flex:1;display:flex;align-items:flex-end;justify-content:center}.bar{background:#aec98f;border-radius:4px 4px 0 0;width:100%;max-width:46px;min-height:2px}.column:last-child .bar{background:#efbc82}.ticks{display:flex;justify-content:space-around;color:#d8e5ca;font-size:10px;margin-top:6px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:18px 0}.card,.panel,.item{background:var(--white);border:1px solid var(--line);border-radius:14px}.card{padding:19px 21px}.card strong{display:block;font-size:29px;font-weight:550;margin:6px 0}.card small,.sub,.meta,.empty{color:var(--muted);font-size:13px}.panel{padding:22px;min-width:0}.split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,1fr);gap:17px}.section-head{margin-bottom:16px}.sub{margin-top:5px}.row{padding:13px 0;border-top:1px solid var(--line)}.row strong,.row small{display:block}.row strong{font-size:14px}.row small{color:var(--muted);margin-top:4px}.row>div{min-width:0;overflow-wrap:anywhere}.empty{padding:24px 0;line-height:1.6}.text-btn{border:0;background:transparent;padding:4px;font-size:13px}.badge{display:inline-block;font:650 11px/1.5 "Segoe UI",sans-serif;border-radius:20px;padding:3px 8px;background:#e8f0df;color:#385537;white-space:nowrap}.warn{color:#84511f;background:#fbebca}.danger{color:#923e2f;background:#f9e3db}.tools{flex-wrap:wrap;justify-content:flex-start;margin-bottom:18px}.tools>label{flex:1;min-width:110px}.tools input,.tools select{width:100%}.tools>button{align-self:end}label{display:grid;gap:5px;font-weight:650;font-size:13px}input,select{border:1px solid #c9d1c5;background:white;color:var(--ink);padding:10px 11px;border-radius:8px;min-width:0}input[type=search]{min-width:150px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}th{color:var(--muted);padding:11px 10px;background:#f2f4ed}td{font-size:14px;padding:13px 10px;border-bottom:1px solid var(--line)}td small{display:block}.actions{display:flex;gap:5px;flex-wrap:wrap}.actions button,.sm{padding:6px 9px;font-size:12px}.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px}.item{text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px}.item b{font-size:16px}.item .tag{color:var(--muted);font-size:12px}.item .price{color:var(--green);margin-top:auto}.checkout{align-items:start}.total{padding:15px 0;font-size:18px;font-weight:700;display:flex;justify-content:space-between}.wide{width:100%}.icon{border:0;padding:3px 8px;background:transparent;font-size:23px}.section-head .icon{font-size:17px}.entry{margin:14px 0}.entry input,.entry select{width:100%}.receipt{white-space:normal}.receipt .total{border-top:2px solid var(--green)}dialog{border:1px solid var(--line);border-radius:16px;width:min(480px,calc(100% - 28px));padding:24px;color:var(--ink);max-height:90vh;overflow:auto;background:var(--white)}dialog::backdrop{background:#10251dc7}footer{justify-content:flex-end;margin-top:18px}#modal-error,#status{color:#893b23}#status:not(:empty){margin-bottom:16px}#modal-error:not(:empty){margin-top:12px}#notice{position:fixed;bottom:22px;right:22px;max-width:min(420px,90vw);border-radius:10px;background:var(--deep);color:white;padding:12px 18px;z-index:4;box-shadow:0 8px 28px #172e2426}#notice:empty,#print{display:none}.topspace{margin-top:18px}
+@media(max-width:950px){.shell{grid-template-columns:168px minmax(0,1fr)}aside{padding:26px 10px}.split{grid-template-columns:1fr}.panel{padding:18px}}
+@media(max-width:700px){.shell{display:block}aside{position:static;height:auto;padding:13px 16px 8px}.brand{font-size:25px;margin:0 0 10px}.brand small{font-size:8px}.mark{width:34px;height:34px;font-size:26px}nav{display:flex;overflow:auto;gap:5px}nav a{white-space:nowrap;font-size:12px;gap:6px;padding:8px}.sym{width:15px;height:15px}.docs{position:absolute;right:18px;top:24px;margin:0;padding:0;border:none}main{padding:22px 13px}.hero{grid-template-columns:1fr;padding:22px;gap:15px}.bars{height:68px}.cards{gap:6px}.card{padding:12px 8px}.card strong{font-size:22px}.card small{font-size:11px}.label{font-size:9px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{margin-bottom:16px}header button{font-size:12px}.tools>label{flex-basis:44%}}
+@media print{body>*{display:none!important}#print{display:block!important;padding:20px;font-family:monospace}#print button{display:none}}
+
+.acesso{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top left,#e6ecda,transparent 60%),var(--paper)}
+.login-card{width:min(100%,390px);padding:32px;border-radius:18px;background:var(--white);border:1px solid var(--line);box-shadow:0 15px 50px #18382812}
+.login-brand{display:flex;gap:10px;align-items:center;margin-bottom:26px;font:30px Georgia,serif;color:var(--green)}.login-card h1{font-size:36px}.login-card .sub{margin:8px 0 23px}.login-card button{margin-top:12px}#login-erro{color:#963b27;font-size:14px}.sair{background:transparent;color:#eef5df;border-color:#617464;margin:12px 8px 0}.previa:not(.bloqueado) #acesso,.bloqueado>.shell,.bloqueado>#notice,.bloqueado>#print,.bloqueado>dialog{display:none!important}
+@media(max-width:700px){aside .sair{position:absolute;top:14px;right:14px;margin:0;padding:5px 8px;font-size:12px}aside .docs{position:static;margin:6px 8px 0;font-size:11px}}
+</style></head>
+<body class="previa bloqueado"><section id="acesso" class="acesso"><form id="entrar" class="login-card"><div class="login-brand"><span class="mark" aria-hidden="true">❧</span><strong>Celeiro</strong></div><h1>Acesso à loja</h1><p class="sub">Entre com sua conta de administrador.</p><label class="entry">Usuário<input name="usuario" autocomplete="username" maxlength="80" required autofocus></label><label class="entry">Senha<input name="senha" type="password" maxlength="256" autocomplete="current-password" required></label><p role="alert" id="login-erro"></p><button class="primary wide" type="submit">Entrar</button></form></section><div class="shell"><aside><a href="#inicio" class="brand" aria-label="Celeiro, início"><span class="mark" aria-hidden="true">❧</span><span>Celeiro<small>CASA DE RAÇÃO</small></span></a><nav aria-label="Menu principal" id="nav"></nav><small class="docs">Demonstração · dados locais</small><button type="button" id="sair" class="sair">Sair da conta</button></aside>
+<main><header><div><div id="date" class="eyebrow"></div><h1 id="title">Visão geral</h1></div><button class="primary" data-go="caixa">＋ Nova venda</button></header><div id="status" role="status"></div><section id="view" aria-label="Conteúdo">Carregando a loja…</section></main></div>
+<dialog id="dialog"><form id="form"><div class="modal-head"><h2 id="modal-title"></h2><button type="button" data-close class="icon" aria-label="Fechar">×</button></div><div id="fields"></div><p id="modal-error" role="alert"></p><footer><button type="button" data-close>Voltar</button><button type="submit" id="confirm" class="primary">Salvar</button></footer></form></dialog>
+<div id="notice" role="status"></div><div id="print"></div><script>(function(){const mods={"src/domain/erro":function(require,module){
+class ErroDeNegocio extends Error {
+  constructor(mensagem, status = 400) {
+    super(mensagem);
+    this.status = status;
+  }
+}
+module.exports = ErroDeNegocio;
+
+},
+"src/domain/preco":function(require,module){
+const Erro = require("src/domain/erro");
+
+// Strategy: cada modalidade converte sua unidade de estoque em centavos.
+const estrategias = {
+  EMBALAGEM: (preco, unidades) => preco * unidades,
+  GRANEL: (precoPorKg, gramas) => Math.round((precoPorKg * gramas) / 1000),
+};
+function calcularTotal(modo, preco, quantidade) {
+  const total = estrategias[modo](preco, quantidade);
+  if (total < 1) throw new Erro('O valor mínimo da venda é um centavo.');
+  return total;
+}
+module.exports = { calcularTotal };
+
+},
+"src/domain/entities":function(require,module){
+const Erro = require("src/domain/erro");
+const { calcularTotal } = require("src/domain/preco");
+
+class Especie {
+  constructor({ nome }) { this.nome = nome.trim(); }
+}
+class Racao {
+  constructor(dados) { Object.assign(this, dados); }
+  vender(quantidade) {
+    if (!Number.isInteger(quantidade) || quantidade < 1) throw new Erro('Quantidade inválida.');
+    if (quantidade > this.estoque) throw new Erro('Estoque insuficiente.', 409);
+    const venda = new Venda(this, quantidade);
+    this.estoque -= quantidade;
+    return venda;
+  }
+}
+class Venda {
+  constructor(racao, quantidade) {
+    this.racaoId = racao.id;
+    this.nomeRacao = racao.nome;
+    this.modalidade = racao.modalidade;
+    this.precoCentavos = racao.precoCentavos;
+    this.quantidade = quantidade;
+    this.totalCentavos = calcularTotal(this.modalidade, this.precoCentavos, quantidade);
+  }
+}
+module.exports = { Especie, Racao, Venda };
+
+},
+"src/application/caixa":function(require,module){
+const Erro = require("src/domain/erro");
+const { Racao } = require("src/domain/entities");
+async function carregar(repos, id) {
+  const linha = await repos.racoes.buscar(id);
+  if (!linha) throw new Erro('Ração não encontrada.', 404);
+  return new Racao(linha);
+}
+async function registrarItem(repos, { racaoId, quantidade }) {
+  const racao = await carregar(repos, racaoId);
+  const venda = racao.vender(quantidade);
+  await repos.racoes.atualizar(racaoId, { estoque: racao.estoque });
+  return repos.vendas.criar(venda);
+}
+function criarCaixa(transacao) {
+  const vender = (item) => transacao((repos) => registrarItem(repos, item));
+  const repor = (id, quantidade) => transacao(async (repos) => {
+    const racao = await carregar(repos, id);
+    if (!Number.isInteger(quantidade) || quantidade <= 0 || racao.estoque + quantidade > 10000000)
+      throw new Erro('Quantidade de reposição inválida ou acima do limite.');
+    return repos.racoes.atualizar(id, { estoque: racao.estoque + quantidade });
+  });
+  const fechar = ({ chave, itens }) => transacao(async (repos) => {
+    const assinatura = JSON.stringify(itens.map(({ racaoId, quantidade }) => [racaoId, quantidade]));
+    const [anterior] = await repos.pedidos.listar({ chave });
+    if (anterior) {
+      if (anterior.assinatura !== assinatura) throw new Erro('Chave já usada em outro pedido.', 409);
+      return JSON.parse(anterior.comprovante);
+    }
+    const linhas = [];
+    for (const item of itens) linhas.push(await registrarItem(repos, item));
+    const comprovante = { chave, criadaEm: new Date().toISOString(), itens: linhas,
+      totalCentavos: linhas.reduce((soma, item) => soma + item.totalCentavos, 0) };
+    await repos.pedidos.criar({ chave, assinatura, comprovante: JSON.stringify(comprovante) });
+    return comprovante;
+  });
+  return { vender, repor, fechar };
+}
+module.exports = { criarCaixa };
+
+},
+"src/application/loja":function(require,module){
+const { criarCaixa } = require("src/application/caixa");
+const Erro = require("src/domain/erro");
+const { Especie, Racao } = require("src/domain/entities");
+
+async function obter(repo, id) {
+  const registro = await repo.buscar(id);
+  if (!registro) throw new Erro('Registro não encontrado.', 404);
+  return registro;
+}
+
+function criarLoja(dados, transacao) {
+  const listar = (tipo, filtro = {}) => dados[tipo].listar(filtro);
+  const buscar = (tipo, id) => obter(dados[tipo], id);
+
+  function salvar(tipo, entrada, id) {
+    return transacao(async (repos) => {
+      const repo = repos[tipo];
+      const anterior = id ? await obter(repo, id) : null;
+      let entidade;
+      if (tipo === 'racoes') {
+        await obter(repos.especies, entrada.especieId);
+        if (anterior && anterior.modalidade !== entrada.modalidade) {
+          throw new Erro('Cadastre outra ração para mudar a unidade de estoque.', 409);
+        }
+        entidade = new Racao(entrada);
+      } else {
+        entidade = new Especie(entrada);
+      }
+      return id ? repo.atualizar(id, entidade) : repo.criar(entidade);
+    });
+  }
+
+  function excluir(tipo, id) {
+    return transacao(async (repos) => {
+      await obter(repos[tipo], id);
+      const vinculados = tipo === 'especies'
+        ? await repos.racoes.contar({ especieId: id })
+        : await repos.vendas.contar({ racaoId: id });
+      if (vinculados) throw new Erro('Registro possui vínculos e deve ser preservado.', 409);
+      await repos[tipo].excluir(id);
+    });
+  }
+
+  return { listar, buscar, salvar, excluir, ...criarCaixa(transacao) };
+}
+module.exports = { criarLoja };
+
+},
+"scripts/dados-demo":function(require,module){
+const { calcularTotal } = require("src/domain/preco");
+async function popular(r) {
+    if (await r.especies.contar({}) || await r.racoes.contar({}) || await r.vendas.contar({})) return;
+    const amostras = [
+      ['Cães','Cães adultos • carne e arroz','EMBALAGEM',8990,18],
+      ['Gatos','Gatos castrados • salmão','GRANEL',2990,8500],
+      ['Aves','Mistura para calopsitas','GRANEL',1990,920],
+      ['Equinos','Equinos manutenção • 25 kg','EMBALAGEM',12700,3],
+      ['Peixes','Ração flutuante para tilápias','GRANEL',1690,6200],
+      ['Coelhos','Coelhos adultos • 1 kg','EMBALAGEM',1890,0],
+    ];
+    for (const [indice,[especie,nome,modalidade,precoCentavos,estoque]] of amostras.entries()) {
+      const e = await r.especies.criar({nome:especie});
+      const p = await r.racoes.criar({nome,modalidade,precoCentavos,estoque,especieId:e.id});
+      for (let dia=0; dia<7; dia++) {
+        if ((dia+indice)%3 === 0) continue;
+        const criadaEm = new Date();
+        criadaEm.setDate(criadaEm.getDate()-dia);
+        const quantidade = modalidade==='GRANEL' ? 250*(indice+1) : 1+(dia%2);
+        const totalCentavos = calcularTotal(modalidade,precoCentavos,quantidade);
+        await r.vendas.criar({racaoId:p.id,nomeRacao:nome,modalidade,precoCentavos,quantidade,totalCentavos,criadaEm});
+      }
+    }
+}
+module.exports = { popular };
+
+},
+"scripts/loja-navegador":function(require,module){
+// Adaptador exclusivo da demonstração em arquivo. A API Express utiliza SQLite.
+const { criarLoja } = require("src/application/loja");
+const { popular } = require("scripts/dados-demo");
+const storageKey = 'celeiro-dados-demo-v1';
+let memoria;
+let fila = Promise.resolve();
+function carregar() {
+  let salvo;
+  try { salvo = sessionStorage.getItem(storageKey); } catch { /* Sessão sem armazenamento. */ }
+  return salvo ? JSON.parse(salvo) : structuredClone(memoria || {
+    especies: [], racoes: [], vendas: [], pedidos: [], sequencias: {},
+  });
+}
+function repositorios(banco) {
+  const map = {};
+  for (const tipo of ['especies','racoes','vendas','pedidos']) {
+    const rows = banco[tipo];
+    const listar = (filtro={}) => rows.filter(x=>Object.entries(filtro).every(([k,v])=>x[k]===v));
+    function unico(d,id) {
+      if(tipo==='especies' && rows.some(x=>x.nome===d.nome && x.id!==id)) throw new Error('Nome já cadastrado.');
+    }
+    map[tipo] = {
+      listar, contar:f=>listar(f).length, buscar:id=>rows.find(x=>x.id===id),
+      criar:d=>{unico(d);const id=(banco.sequencias[tipo]||0)+1;banco.sequencias[tipo]=id;
+        const r={id,...d};if(tipo==='vendas')r.criadaEm=new Date(r.criadaEm||Date.now()).toISOString();rows.push(r);return r;},
+      atualizar:(id,d)=>{unico(d,id);return Object.assign(rows.find(x=>x.id===id),d);},
+      excluir:id=>{const i=rows.findIndex(x=>x.id===id);if(i>=0)rows.splice(i,1);},
+    };
+  }
+  return map;
+}
+async function alterar(acao) {
+  async function executar(){
+    const db=carregar();
+    const result=await acao(repositorios(db));
+    try{sessionStorage.setItem(storageKey,JSON.stringify(db));}
+    catch(err){if(err.name!=='SecurityError')throw err;}
+    memoria=db;
+    return result;
+  }
+  const tarefa = fila.then(executar);
+  fila = tarefa.catch(() => {});
+  return tarefa;
+}
+const pronto=alterar(popular);
+window.celeiroDemo=async (path,metodo,body)=>{
+  await pronto;
+  const [,tipo,chave,sub]=path.split('/');
+  const id=Number(chave);
+  const loja=criarLoja(repositorios(carregar()),alterar);
+  if(metodo==='GET')return loja.listar(tipo);
+  if(tipo==='pedidos')return loja.fechar(body);
+  if(sub==='reposicoes')return loja.repor(id,body.quantidade);
+  if(metodo==='DELETE')return loja.excluir(tipo,id);
+  return loja.salvar(tipo,body,id||undefined);
+};
+
+}};const cache={};function carregar(n){if(!cache[n]){cache[n]={exports:{}};mods[n](carregar,cache[n]);}return cache[n].exports;}carregar("scripts/loja-navegador");})();</script><script>window.configAcessoPrevia={
+  "usuario": "admin",
+  "salt": "0d409de9ec42f459653d42886df02304",
+  "iteracoes": 600000,
+  "hash": "7ba497832bdedb0fb99d237707d41d74928fd9eeab12f92e1c0c584497383a38"
+}
+;(() => {
+  const config = window.configAcessoPrevia;
+  const key = 'celeiro-demo-sessao-v1';
+  const autenticado = () => Number(sessionStorage.getItem(key)) > Date.now();
+  const atualizar = () => document.body.classList.toggle('bloqueado', !autenticado());
+  const hex = bytes => Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
+  window.entrarNaPrevia = async ({ usuario, senha }) => {
+    const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveBits']);
+    const salt = Uint8Array.from(config.salt.match(/../g), h => parseInt(h, 16));
+    const bits = await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:config.iteracoes,hash:'SHA-256'},material,256);
+    if (hex(bits)!==config.hash || usuario!==config.usuario) throw new Error('Usuário ou senha incorretos.');
+    sessionStorage.setItem(key, String(Date.now() + 8*3600000));
+    location.reload();
+  };
+  window.sairDaPrevia = () => {sessionStorage.removeItem(key);location.reload();};
+  const api = window.celeiroDemo;
+  window.celeiroDemo = (...args) => {
+    atualizar();
+    if (!autenticado()) throw new Error('Entre com sua conta de administrador.');
+    return api(...args);
+  };
+  atualizar();
+  setInterval(()=>{ if(!autenticado()&&!document.body.classList.contains('bloqueado')) location.reload(); },10000);
+})();
+</script><script>(() => {
+  const form = document.getElementById('entrar');
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const botao = form.querySelector('button');
+    const erro = document.getElementById('login-erro');
+    erro.textContent = '';
+    botao.disabled = true;
+    try {
+      const dados = Object.fromEntries(new FormData(form));
+      if (window.entrarNaPrevia) {
+        await window.entrarNaPrevia(dados);
+      } else {
+        const resposta = await fetch('/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) });
+        if (!resposta.ok) throw new Error((await resposta.json()).erro || 'Falha ao entrar.');
+        location.replace(new URLSearchParams(location.search).get('destino') === 'docs' ? '/api-docs/' : '/');
+      }
+    } catch (e) { erro.textContent = e.message || 'Não foi possível entrar.'; form.elements.senha.select(); }
+    finally { botao.disabled = false; }
+  });
+})();
+</script><script>(function painel(){
+'use strict';
+const $=s=>document.querySelector(s);
+const nav={inicio:['Visão geral','M3 3h7v8H3z M14 3h7v5h-7z M3 15h7v6H3z M14 12h7v9h-7z'],caixa:['Caixa','M3 4h2l3 12h11l2-9H6 M9 20h1 M17 20h1'],estoque:['Estoque','M3 7l9-4 9 4-9 4z M3 7v11l9 4 9-4V7 M12 11v11'],especies:['Espécies','M4 20Q3 5 20 3q2 15-13 15 M4 21l11-12'],historico:['Histórico','M5 3h14v18l-3-2-4 2-4-2-3 2z M8 8h8 M8 12h8']};
+const icon=d=>`<svg class="sym" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+$('#nav').innerHTML=Object.entries(nav).map(([id,[label,d]])=>`<a href="#${id}" data-page="${id}">${icon(d)}${label}</a>`).join('');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>(n/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const unidade=p=>p.modalidade==='GRANEL'?'g':'un';
+const qtd=(p,n)=>p.modalidade==='GRANEL'&&n>=1000?`${(n/1000).toLocaleString('pt-BR')} kg`:`${n.toLocaleString('pt-BR')} ${unidade(p)}`;
+const preco=p=>`${brl(p.precoCentavos)} / ${p.modalidade==='GRANEL'?'kg':'un'}`;
+const baixo=p=>p.estoque<=(p.modalidade==='GRANEL'?1000:3);
+const badge=p=>`<span class="badge ${!p.estoque?'danger':baixo(p)?'warn':''}">${!p.estoque?'Esgotado':baixo(p)?'Estoque baixo':'Em estoque'}</span>`;
+const vazio=t=>`<p class="empty">${esc(t)}</p>`;
+const data=s=>new Date(String(s).replace(/^(\d{4}-\d\d-\d\d) (\S+) \+00:00$/,'$1T$2Z'));
+const dia=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const quando=s=>data(s).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const state={especies:[],racoes:[],vendas:[],cart:[],chave:null,ready:false};
+const filtros={estoque:{q:'',tipo:'',baixo:''},caixa:{q:'',tipo:''},historico:{q:'',de:'',ate:''}};
+const pagina=()=>Object.hasOwn(nav,location.hash.slice(1))?location.hash.slice(1):'inicio';
+const especie=p=>state.especies.find(e=>e.id===p.especieId)?.nome||'Sem espécie';
+const produto=id=>state.racoes.find(p=>p.id===id);
+const subtotal=(p,q)=>Math.round(p.precoCentavos*q/(p.modalidade==='GRANEL'?1000:1));
+const fold=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let timer;
+function aviso(msg){$('#notice').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('#notice').textContent='',4500)}
+async function api(path,method='GET',body){
+ if(window.celeiroDemo)return window.celeiroDemo(path,method,body);
+ const r=await fetch(path,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+ if(r.status===401){sessionStorage.removeItem('celeiro-carrinho-v1');location.replace('/login');throw new Error('Sessão encerrada.');}
+ if(!r.ok){let e={};try{e=await r.json()}catch{/* Sem JSON. */}throw new Error(e.erro||`Falha na solicitação (${r.status}).`)}
+ return r.status===204?null:r.json();
+}
+async function atualizar(){
+ try{const [especies,racoes,vendas]=await Promise.all(['/especies','/racoes','/vendas'].map(p=>api(p)));
+ Object.assign(state,{especies,racoes,vendas:vendas.sort((a,b)=>data(b.criadaEm)-data(a.criadaEm)||b.id-a.id),ready:true});$('#status').textContent='';render()}
+ catch(e){$('#status').innerHTML=`${esc(e.message)} <button data-action="reload">Tentar novamente</button>`;if(!state.ready)$('#view').textContent='Não foi possível carregar a loja.'}
+}
+const head=(t,sub='',acao='')=>`<div class="section-head"><div><h2>${t}</h2>${sub?`<p class="sub">${sub}</p>`:''}</div>${acao}</div>`;
+const btn=(a,t,id='',cls='')=>`<button type="button" class="${cls}" data-action="${a}" data-id="${id}">${t}</button>`;
+const opts=v=>state.especies.map(e=>`<option value="${e.id}" ${String(e.id)===String(v)?'selected':''}>${esc(e.nome)}</option>`).join('');
+const tabela=(ths,rows)=>`<div class="scroll"><table><thead><tr>${ths.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+function barra(k){
+ const f=filtros[k];return `<div class="tools"><label>Buscar ração<input type="search" data-filtro="q" value="${esc(f.q)}" placeholder="Nome da ração"></label><label>Espécie<select data-filtro="tipo"><option value="">Todas as espécies</option>${opts(f.tipo)}</select></label>${k==='estoque'?`<label>Disponibilidade<select data-filtro="baixo"><option value="">Todo o estoque</option><option value="baixo" ${f.baixo?'selected':''}>Precisa de reposição</option></select></label>`:''}</div>`;
+}
+const lista=k=>state.racoes.filter(p=>{const f=filtros[k];return fold(p.nome).includes(fold(f.q))&&(!f.tipo||p.especieId===Number(f.tipo))&&(!f.baixo||baixo(p))});
+const linha=(nome,info,valor)=>`<div class="row"><div><strong>${esc(nome)}</strong><small>${esc(info)}</small></div>${valor}</div>`;
+function inicio(){
+ const dias=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return {date:d,valor:0}});
+ const grupos=new Map(dias.map(d=>[dia(d.date),d]));for(const v of state.vendas){const g=grupos.get(dia(data(v.criadaEm)));if(g)g.valor+=v.totalCentavos}
+ const total=dias.reduce((n,d)=>n+d.valor,0),max=Math.max(1,...dias.map(d=>d.valor));
+ const alertas=state.racoes.filter(baixo).sort((a,b)=>(a.estoque!==0)-(b.estoque!==0)||a.nome.localeCompare(b.nome));
+ const card=(l,n,s)=>`<article class="card"><div class="label">${l}</div><strong>${n}</strong><small>${s}</small></article>`;
+ return `<div class="hero"><div><div class="label">Faturamento · últimos 7 dias</div><div class="money">${brl(total)}</div><small>Hoje &nbsp; ${brl(dias[6].valor)}</small></div><div role="img" aria-label="${esc(dias.map(d=>dia(d.date)+' '+brl(d.valor)).join(', '))}"><div class="bars">${dias.map(d=>`<div class="column" title="${dia(d.date)} · ${brl(d.valor)}"><i class="bar" style="height:${100*d.valor/max}%"></i></div>`).join('')}</div><div class="ticks">${dias.map(d=>`<span>${d.date.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')}</span>`).join('')}</div></div></div>
+ <div class="cards">${card('Catálogo',state.racoes.length,'rações cadastradas')}${card('Espécies',state.especies.length,'grupos atendidos')}${card('Reposição',alertas.length,'produtos em atenção')}</div>
+ <div class="split"><section class="panel">${head('Últimas vendas','',btn('history','Ver todas →','','text-btn'))}${state.vendas.slice(0,4).map(v=>linha(v.nomeRacao,quando(v.criadaEm)+' · '+qtd(v,v.quantidade),`<b>${brl(v.totalCentavos)}</b>`)).join('')||vazio('As vendas registradas no caixa aparecerão aqui.')}</section><section class="panel">${head('Repor estoque','Até 1 kg a granel ou 3 embalagens.')}${alertas.slice(0,4).map(p=>linha(p.nome,qtd(p,p.estoque)+' disponíveis',btn('repor','Repor',p.id,'sm'))).join('')||vazio('Nenhuma ração precisa de reposição.')}</section></div>`;
+}
+function estoque(){const ps=lista('estoque');return `<section class="panel">${head('Catálogo de rações','',btn('racao','＋ Cadastrar ração','','primary'))}${barra('estoque')}${ps.length?tabela(['Ração / espécie','Preço','Saldo','Situação','Ações'],ps.map(p=>`<tr><td><b>${esc(p.nome)}</b><small class="meta">${esc(especie(p))}</small></td><td>${preco(p)}</td><td>${qtd(p,p.estoque)}</td><td>${badge(p)}</td><td><div class="actions">${btn('repor','Repor',p.id)}${btn('racao','Editar',p.id)}${btn('del-racao','Excluir',p.id)}</div></td></tr>`)):vazio('Nenhuma ração encontrada. Cadastre uma ração ou ajuste os filtros.')}</section>`}
+function especies(){return `<section class="panel">${head('Espécies atendidas','',btn('especie','＋ Cadastrar espécie','','primary'))}${state.especies.map(e=>linha(e.nome,state.racoes.filter(p=>p.especieId===e.id).length+' rações vinculadas',`<div class="actions">${btn('especie','Editar',e.id)}${btn('del-especie','Excluir',e.id)}</div>`)).join('')||vazio('Cadastre a primeira espécie para começar o catálogo.')}</section>`}
+const totalCarrinho=()=>state.cart.reduce((v,i)=>v+(produto(i.racaoId)?subtotal(produto(i.racaoId),i.quantidade):0),0);
+function caixa(){return `<div class="split checkout"><section class="panel">${head('Selecionar rações')}${barra('caixa')}<div class="product-grid">${lista('caixa').map(p=>`<button class="item" data-action="item" data-id="${p.id}" ${p.estoque?'':'disabled'}><span class="tag">${esc(especie(p))} · ${p.modalidade==='GRANEL'?'Granel':'Embalagem'}</span><b>${esc(p.nome)}</b><span class="price">${preco(p)}</span><small class="meta">${qtd(p,p.estoque)} disponíveis</small></button>`).join('')||vazio('Nenhuma ração disponível para esta busca.')}</div></section><section class="panel">${head('Pedido atual')}${state.cart.map(i=>{const p=produto(i.racaoId);return linha(p?.nome||'Ração indisponível',p?qtd(p,i.quantidade)+' · '+brl(subtotal(p,i.quantidade)):'Indisponível',`<div class="actions">${p?btn('item','Alterar',p.id):''}${btn('remover','Retirar',i.racaoId)}</div>`)}).join('')||vazio('Selecione uma ração e informe a quantidade para iniciar o pedido.')}<div class="total"><span>Total</span><span>${brl(totalCarrinho())}</span></div><button class="primary wide" data-action="fechar" ${state.cart.length?'':'disabled'}>Concluir venda</button></section></div>`}
+function vendasFiltradas(){const f=filtros.historico;return state.vendas.filter(v=>{const d=dia(data(v.criadaEm));return (!f.de||d>=f.de)&&(!f.ate||d<=f.ate)&&fold(v.nomeRacao).includes(fold(f.q))})}
+function historico(){const f=filtros.historico,vs=vendasFiltradas();return `<section class="panel">${head('Movimento de vendas','Um lançamento por item vendido.',btn('csv','Exportar CSV'))}<div class="tools"><label>Buscar ração<input type="search" data-filtro="q" value="${esc(f.q)}"></label><label>De<input type="date" data-filtro="de" value="${esc(f.de)}"></label><label>Até<input type="date" data-filtro="ate" value="${esc(f.ate)}"></label></div><div class="row"><span class="meta">${vs.length} lançamentos</span><b>${brl(vs.reduce((n,v)=>n+v.totalCentavos,0))}</b></div>${vs.length?tabela(['Registro','Data','Ração','Quantidade','Total'],vs.map(v=>`<tr><td>#${v.id}</td><td>${quando(v.criadaEm)}</td><td>${esc(v.nomeRacao)}</td><td>${qtd(v,v.quantidade)}</td><td>${brl(v.totalCentavos)}</td></tr>`)):vazio('Nenhuma venda encontrada neste período.')}</section>`}
+function render(){
+ const k=pagina();$('#title').textContent=nav[k][0];document.title=nav[k][0]+' · Celeiro';$('#date').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+ document.querySelectorAll('[data-page]').forEach(a=>{if(a.dataset.page===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.querySelector('header button').hidden=k==='caixa';if(state.ready)$('#view').innerHTML=({inicio,estoque,caixa,especies,historico})[k]();
+}
+
+let salvarModal=null,ocupado=false;
+const form=$('#form'),dialog=$('#dialog');
+function modal(t,html,acao,confirmar='Salvar'){
+ $('#modal-title').textContent=t;$('#fields').innerHTML=html;$('#modal-error').textContent='';
+ $('#confirm').textContent=confirmar;$('#confirm').hidden=!acao;salvarModal=acao;
+ if(!dialog.open)dialog.showModal();
+}
+const campo=(nome,tipo,label,valor='',attrs='')=>`<label class="entry">${label}<input required name="${nome}" type="${tipo}" value="${esc(valor)}" ${attrs}></label>`;
+const selecao=(nome,label,items,attrs='')=>`<label class="entry">${label}<select required name="${nome}" ${attrs}>${items}</select></label>`;
+const memoria='celeiro-carrinho-v1';
+function gravar(){try{sessionStorage.setItem(memoria,JSON.stringify({cart:state.cart,chave:state.chave}))}catch{/* Sessão sem armazenamento. */}}
+try{const salvo=JSON.parse(sessionStorage.getItem(memoria));if(salvo&&Array.isArray(salvo.cart)){state.cart=salvo.cart.filter(i=>Number.isSafeInteger(i?.racaoId)&&Number.isSafeInteger(i.quantidade)&&i.quantidade>0);state.chave=salvo.chave}}catch{/* Primeira sessão. */}
+function mudou(){state.chave=null;gravar();render()}
+async function persistir(path,method,body,msg){await api(path,method,body);dialog.close();aviso(msg);await atualizar()}
+function editarEspecie(id){
+ const e=state.especies.find(x=>x.id===id);
+ modal(e?'Editar espécie':'Cadastrar espécie',campo('nome','text','Nome da espécie',e?.nome,'maxlength="100"'),d=>persistir(e?'/especies/'+id:'/especies',e?'PUT':'POST',{nome:d.get('nome').trim()},'Espécie salva.'));
+}
+function editarRacao(id){
+ if(!state.especies.length){modal('Cadastre uma espécie',vazio('Toda ração precisa de uma espécie. Cadastre a primeira para continuar.'),()=>editarEspecie(0),'Cadastrar espécie');return}
+ const p=produto(id),g=p?.modalidade==='GRANEL';
+ modal(p?'Editar ração':'Cadastrar ração',campo('nome','text','Nome da ração',p?.nome,'maxlength="100"')+selecao('especieId','Espécie',opts(p?.especieId))+selecao('modalidade','Tipo de venda',`<option value="EMBALAGEM">Embalagem fechada</option><option value="GRANEL" ${g?'selected':''}>A granel</option>`,p?'disabled':'')+campo('preco','number','Preço em reais por kg ou embalagem',p?(p.precoCentavos/100).toFixed(2):'','step="0.01" min="0.01" max="100000"')+campo('estoque','number','Estoque em gramas ou embalagens',p?.estoque??0,'min="0" max="10000000" step="1"'),d=>persistir(p?'/racoes/'+id:'/racoes',p?'PUT':'POST',{nome:d.get('nome').trim(),especieId:Number(d.get('especieId')),modalidade:p?.modalidade||d.get('modalidade'),precoCentavos:Math.round(Number(d.get('preco'))*100),estoque:Number(d.get('estoque'))},'Ração salva.'));
+}
+function editarQuantidade(id,repor){
+ const p=produto(id),i=state.cart.find(i=>i.racaoId===id);
+ modal(repor?'Repor estoque':'Quantidade do item',`<p class="sub">${esc(p.nome)} · ${preco(p)} · saldo ${qtd(p,p.estoque)}</p>`+campo('quantidade','number',`Quantidade em ${p.modalidade==='GRANEL'?'gramas':'embalagens'}`,repor?'':i?.quantidade??(p.modalidade==='GRANEL'?Math.min(100,p.estoque):1),`min="1" step="1" max="${repor?10000000-p.estoque:p.estoque}"`),async d=>{
+ const n=Number(d.get('quantidade'));
+ if(repor)return persistir('/racoes/'+id+'/reposicoes','POST',{quantidade:n},'Estoque atualizado.');
+ if(subtotal(p,n)<1)throw new Error('O subtotal precisa atingir um centavo.');
+ if(i)i.quantidade=n;else{if(state.cart.length>=50)throw new Error('Limite de 50 produtos por pedido.');state.cart.push({racaoId:id,quantidade:n})}
+ mudou();dialog.close();aviso('Pedido atualizado.');
+ },repor?'Confirmar entrada':'Salvar no pedido');
+}
+function recibo(r){
+ const html=`<article class="receipt"><p class="sub">${quando(r.criadaEm)} · Pedido ${esc(r.chave.slice(0,8))}</p>${r.itens.map(v=>linha(v.nomeRacao,qtd(v,v.quantidade)+' · '+preco(v),`<b>${brl(v.totalCentavos)}</b>`)).join('')}<div class="total"><span>Total</span><b>${brl(r.totalCentavos)}</b></div></article>`;
+ $('#print').innerHTML='<h1>Celeiro</h1><h2>Comprovante de venda</h2>'+html;modal('Venda concluída',html+btn('imprimir','Imprimir comprovante'),null);
+}
+function finalizar(){
+ if(!state.cart.length)return;
+ modal('Concluir venda',`<p class="sub">Confira os itens antes de registrar a saída.</p>${state.cart.map(i=>{const p=produto(i.racaoId);return p?linha(p.nome,qtd(p,i.quantidade),brl(subtotal(p,i.quantidade))):vazio('Item indisponível')}).join('')}<div class="total"><span>Total estimado</span><b>${brl(totalCarrinho())}</b></div>`,async()=>{
+ state.chave=state.chave||crypto.randomUUID();gravar();
+ const r=await api('/pedidos','POST',{chave:state.chave,itens:state.cart});
+ state.cart=[];mudou();recibo(r);await atualizar();
+ },'Registrar venda');
+}
+function csv(){
+ const linhas=[['Registro','Data','Ração','Modalidade','Quantidade','Unidade','Total (R$)'],...vendasFiltradas().map(v=>[v.id,data(v.criadaEm).toLocaleString('pt-BR'),v.nomeRacao,v.modalidade,v.quantidade,unidade(v),(v.totalCentavos/100).toFixed(2).replace('.',',')])];
+ const cel=v=>{let s=String(v);if(/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+linhas.map(l=>l.map(cel).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='vendas-'+dia(new Date())+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(ocupado||!salvarModal)return;ocupado=true;$('#confirm').disabled=true;
+ try{await salvarModal(new FormData(form))}catch(err){$('#modal-error').textContent=err.message}finally{ocupado=false;$('#confirm').disabled=false}
+});
+dialog.addEventListener('cancel',e=>{if(ocupado)e.preventDefault()});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||ocupado)return;
+ if(b.hasAttribute('data-close')){dialog.close();return}
+ if(b.dataset.go){location.hash=b.dataset.go;return}
+ const id=Number(b.dataset.id);
+ switch(b.dataset.action){
+ case 'reload': atualizar();break;
+ case 'history':location.hash='historico';break;
+ case 'especie':editarEspecie(id);break;
+ case 'racao':editarRacao(id);break;
+ case 'repor':editarQuantidade(id,true);break;
+ case 'item':editarQuantidade(id,false);break;
+ case 'remover':state.cart=state.cart.filter(i=>i.racaoId!==id);mudou();break;
+ case 'fechar':finalizar();break;
+ case 'csv':csv();break;
+ case 'imprimir':window.print();break;
+ case 'del-especie':case 'del-racao':{
+ const tipo=b.dataset.action==='del-especie'?'especies':'racoes';const reg=state[tipo].find(x=>x.id===id);
+ modal('Excluir cadastro',`<p>Excluir <strong>${esc(reg.nome)}</strong> do cadastro da loja?</p>`,()=>persistir('/'+tipo+'/'+id,'DELETE',undefined,'Cadastro excluído.'),'Excluir');break;
+ }
+ }
+});
+document.addEventListener('input',e=>{
+ const k=e.target.dataset.filtro;if(!k)return;const cursor=e.target.type==='search'?e.target.selectionStart:null;
+ filtros[pagina()][k]=e.target.value;render();const novo=document.querySelector(`[data-filtro="${k}"]`);novo.focus();if(cursor!==null)novo.setSelectionRange(cursor,cursor);
+});
+$('#sair').addEventListener('click',async()=>{
+ try{
+   if(!window.sairDaPrevia)await api('/auth/logout','POST');
+   sessionStorage.removeItem(memoria);
+   if(window.sairDaPrevia)window.sairDaPrevia();else location.replace('/login');
+ }catch(e){aviso(e.message)}
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+window.addEventListener('hashchange',render);render();atualizar();
+})();
+</script></body></html>
