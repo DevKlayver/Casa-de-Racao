@@ -1,0 +1,6 @@
+{
+  "usuario": "admin",
+  "salt": "0d409de9ec42f459653d42886df02304",
+  "iteracoes": 600000,
+  "hash": "7ba497832bdedb0fb99d237707d41d74928fd9eeab12f92e1c0c584497383a38"
+}
