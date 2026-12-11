@@ -112,6 +112,4 @@ O Jest exige ao menos 40% de linhas, instruções, funções e ramificações. A
 
 **TDD documentado.** A primeira especificação em `tests/preco.test.js` fixou 498 centavos para 250 g de ração a 1990 centavos/kg. No vermelho, uma implementação provisória retornou 0 e a asserção falhou com `0 !== 498`. No verde, a divisão por mil seguida de arredondamento fez o teste passar. Na refatoração, a fórmula foi movida para a estratégia GRANEL. O mesmo teste continuou passando. Essa especificação e os testes isolados também rodam com `node --test tests/preco.test.js tests/loja.test.js`.
 
-## Entrega da dupla
 
-Confirmar a aprovação do tema com o professor e substituir o campo do segundo integrante. Criar o repositório público da dupla e usar Issues para dividir tarefas reais. Exemplo: um integrante amplia a consulta de rações e testa a rota, enquanto o outro acrescenta testes de limites de quantidade. Cada integrante trabalha em uma branch própria, abre um pull request e revisa o trabalho do colega. Guardar o package-lock.json gerado na primeira instalação. O fluxo em `.github/workflows/verificar.yml` executa lint, geração Swagger e testes com cobertura em pushes e pull requests. Conferir os resultados antes de apresentar. Cada integrante envia o mesmo link do repositório individualmente no AVA.
